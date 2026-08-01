@@ -1,0 +1,114 @@
+body{
+    margin: 0;
+    background:radial-gradient(circle at top, rgba(59,130,246,.15), transparent 50%),#09090b;
+    color: white;
+    font-family: "Inter", sans-serif;
+}
+.nav{
+    display: flex;
+    flex-direction: row;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    justify-content:space-between;
+    padding: 20px;
+    background:rgba(9,9,11,.1);
+    backdrop-filter:blur(12px);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.nav :first-child {
+    margin-right: auto;
+}
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:0 80px;
+}
+.tagline {
+    font-weight: 300;
+    color: #A1A1AA;
+    line-height: 1.7;
+}
+.info{
+    display: flex;
+    flex-direction: column;
+}
+.socials-container{
+    display: flex;
+    gap: 10px;
+}
+a{
+    text-decoration: none;
+    color: white;
+}
+.btn{
+    text-decoration: none;
+    color: white;
+    border: 2px solid white;
+    padding: 5px;
+    border-radius: 8px;
+}
+.github{
+    background: black;
+}
+.linkedin{
+    background: #0A66C2;
+}
+.hero-section{
+    display: flex;
+}
+.hero-img{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:0 80px;
+    background: url(favicon.svg);
+    border-radius: 50%;
+    width: 50%;
+}
+.carrousel{
+    margin-left: 25px;
+    display: flex;
+    flex-direction: row;
+    overflow-x: hidden;
+    gap: 20px;
+    scroll-behavior:smooth;
+}
+.project-card{
+    border:2px solid orange;
+    width:20em;
+    height: 23em;
+    display: flex; flex-direction: column;
+    align-items: baseline;
+    border-radius: 10px;
+}
+.project-img{
+    background: red;
+    width:20em;
+    height: 20em;
+    border-radius: 10px;
+}
+.project-title{
+    font-size: 1.5em;
+    background: pink;
+    width: 20rem;
+    height: 3em;
+}
+@media(max-width: 520px){
+    .hero-section{
+        display: flex;
+        flex-direction: column;
+    }
+    .hero-img{
+        position: relative;
+        left: 10%;
+        width: 50%;
+        min-height: 0px;
+        height: auto;
+    }
+}
