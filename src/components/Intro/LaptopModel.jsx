@@ -46,13 +46,13 @@ function LaptopModel({ onZoomComplete }) {
 
     tl.to(laptop.position, {
       y: laptop.position.y - 0.1,
-      duration: 1,
+      duration: 0.5,
       ease: "power2.in",
     }, "<");
     
     tl.to(camera, {
       fov: camera.fov * 0.10,
-      duration: 1,
+      duration: 0.5,
       ease: "power2.in",
       onUpdate: () => camera.updateProjectionMatrix(),
     }, "<");

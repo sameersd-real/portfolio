@@ -2,13 +2,21 @@
 .intro-transition {
   position: fixed;
   inset: 0;
-  background: #fff;
+  background: white;
   opacity: 0;
   pointer-events: none;
   z-index: 100;
-  transition: opacity 1s ease-in-out;
 }
 
 .intro-transition.active {
-  opacity: 1;
+  animation: revealPortfolio 1.5s ease-in-out forwards;
+}
+
+@keyframes revealPortfolio {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }

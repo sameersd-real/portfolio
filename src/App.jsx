@@ -1,24 +1,34 @@
 
 import { useCallback, useState } from "react";
+
 import Starfield from "./components/Intro/Starfield";
 import LaptopScene from "./components/Intro/LaptopScene";
+import Portfolio from "./Portfolio/Portfolio";
+
 import "./components/Intro/IntroTransition.css";
 
 function App() {
-  const [isWhite, setIsWhite] = useState(false);
+  const [introFinished, setIntroFinished] = useState(false);
 
   const handleZoomComplete = useCallback(() => {
-    setIsWhite(true);
+    setIntroFinished(true);
   }, []);
 
   return (
     <>
-      <Starfield />
+      <Portfolio />
 
-      <LaptopScene onZoomComplete={handleZoomComplete} />
+      {!introFinished && (
+        <>
+          <Starfield />
+          <LaptopScene onZoomComplete={handleZoomComplete} />
+        </>
+      )}
 
       <div
-        className={`intro-transition ${isWhite ? "active" : ""}`}
+        className={`intro-transition ${
+          introFinished ? "active" : ""
+        }`}
       />
     </>
   );

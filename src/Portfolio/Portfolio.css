@@ -1,0 +1,79 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #101827;
+  color: #f3f0e8;
+  font-family: "Georgia", serif;
+}
+
+.portfolio {
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, #263b55 0%, transparent 65%),
+    #101827;
+}
+
+.portfolio-section {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 8%;
+  position: relative;
+  border-bottom: 1px solid rgba(220, 210, 180, 0.12);
+}
+
+.portfolio-section:nth-child(even) {
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.025),
+    transparent 65%
+  );
+}
+
+.section-content {
+  width: 100%;
+  max-width: 1000px;
+  text-align: center;
+}
+
+.section-number {
+  display: block;
+  font-family: sans-serif;
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #c5a978;
+  margin-bottom: 35px;
+}
+
+.section-subtitle {
+  color: #c5a978;
+  font-size: 15px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.section-content h1 {
+  font-size: clamp(42px, 7vw, 82px);
+  font-weight: 400;
+  margin: 0 0 25px;
+}
+
+.section-description {
+  max-width: 550px;
+  margin: 0 auto;
+  color: #b5bdc9;
+  font-family: sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
