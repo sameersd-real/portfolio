@@ -4,7 +4,7 @@ import { useGLTF } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import gsap from "gsap";
 
-function LaptopModel() {
+function LaptopModel({ onZoomComplete }) {
   const { scene } = useGLTF("/models/laptop.glb");
 
   const laptopRef = useRef();
@@ -12,36 +12,60 @@ function LaptopModel() {
 
   useLayoutEffect(() => {
     const laptop = laptopRef.current;
+    const screen = scene.getObjectByName("Screen");
 
-    // Initial state: laptop already visible,
-    // with its backside facing the viewer.
     laptop.rotation.y = Math.PI;
+
+    screen.material.color.set("#050505");
+    screen.material.emissive.set("#ffffff");
+    screen.material.emissiveIntensity = 0;
 
     const initialZoom = camera.zoom;
 
     const tl = gsap.timeline();
 
-    // Spin the laptop 180 degrees.
     tl.to(laptop.rotation, {
       y: 0,
       duration: 3,
       ease: "power2.inOut",
     });
 
-    // Zoom into the screen.
+    tl.to(screen.material.color, {
+      r: 1,
+      g: 1,
+      b: 1,
+      duration: 1,
+      ease: "power2.out",
+    });
+
+    tl.to(screen.material, {
+      emissiveIntensity: 2,
+      duration: 1,
+      ease: "power2.out",
+    }, "<");
+
+    tl.to(laptop.position, {
+      y: laptop.position.y - 0.1,
+      duration: 1,
+      ease: "power2.in",
+    }, "<");
+    
     tl.to(camera, {
-      zoom: initialZoom * 4,
-      duration: 2,
+      fov: camera.fov * 0.10,
+      duration: 1,
       ease: "power2.in",
       onUpdate: () => camera.updateProjectionMatrix(),
-    });
+    }, "<");
+
+    // Notify the app when the zoom finishes.
+    tl.call(() => onZoomComplete?.());
 
     return () => {
       tl.kill();
       camera.zoom = initialZoom;
       camera.updateProjectionMatrix();
     };
-  }, [camera]);
+  }, [camera, scene, onZoomComplete]);
 
   return (
     <group ref={laptopRef}>
@@ -51,4 +75,5 @@ function LaptopModel() {
 }
 
 export default LaptopModel;
+
 useGLTF.preload("/models/laptop.glb");

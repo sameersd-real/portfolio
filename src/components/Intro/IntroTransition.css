@@ -1,0 +1,14 @@
+
+.intro-transition {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  transition: opacity 1s ease-in-out;
+}
+
+.intro-transition.active {
+  opacity: 1;
+}
