@@ -1,0 +1,54 @@
+.starfield {
+  position: fixed;
+  inset: 0;
+  background: black;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  color: white;
+  font-size: 24px;
+  animation: twinkle 2s infinite alternate ease-in-out;
+}
+
+.star:nth-child(1) {
+  top: 20%;
+  left: 15%;
+}
+
+.star:nth-child(2) {
+  top: 40%;
+  left: 75%;
+  animation-delay: 0.5s;
+}
+
+.star:nth-child(3) {
+  top: 70%;
+  left: 30%;
+  animation-delay: 1s;
+}
+
+.star:nth-child(4) {
+  top: 15%;
+  left: 85%;
+  animation-delay: 1.5s;
+}
+
+.star:nth-child(5) {
+  top: 80%;
+  left: 65%;
+  animation-delay: 0.8s;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}

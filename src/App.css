@@ -1,0 +1,13 @@
+.container {
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: black;
+}
+
+.box {
+  padding: 40px;
+  background: white;
+  color: black;
+  font-size: 24px;
+}
