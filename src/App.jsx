@@ -1,11 +1,11 @@
 
 import { useCallback, useState } from "react";
+import { BrowserRouter } from "react-router-dom";
 
 import Starfield from "./components/Intro/Starfield";
 import LaptopScene from "./components/Intro/LaptopScene";
 import Portfolio from "./Portfolio/Portfolio";
 import Navbar from "./components/Navigation/Navbar";
-
 
 import "./components/Intro/IntroTransition.css";
 
@@ -17,29 +17,28 @@ function App() {
   }, []);
 
   return (
-    <>
-      <Portfolio />
+    <BrowserRouter>
+      <>
+        {introFinished && <Portfolio />}
 
-      {/* {!introFinished && (
-        <>
-          <Starfield />
-          <LaptopScene onZoomComplete={handleZoomComplete} />
-        </>
-      )}   */}
 
-      {/* {introFinished && ( */}
-        <Navbar
-          onPaimonClick={() => console.log("Open Paimon Menu")}
-          onNavigate={(id) => console.log("Navigate to:", id)}
+        {!introFinished && (
+          <>
+            <Starfield />
+            <LaptopScene onZoomComplete={handleZoomComplete} />
+          </>
+        )}
+
+        {introFinished && <Navbar />}
+
+        <div
+          className={`intro-transition ${
+            introFinished ? "active" : ""
+          }`}
         />
-      {/* )} */}
 
-      <div
-        className={`intro-transition ${
-          introFinished ? "active" : ""
-        }`}
-      />
-    </>
+      </>
+    </BrowserRouter>
   );
 }
 

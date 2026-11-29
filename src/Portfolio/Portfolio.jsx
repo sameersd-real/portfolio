@@ -1,7 +1,5 @@
 
-import { useState } from "react";
-
-import Navbar from "../components/Navigation/Navbar";
+import { Routes, Route } from "react-router-dom";
 
 import Home from "./Pages/Home";
 import Wish from "./Pages/Wish";
@@ -13,29 +11,17 @@ import Character from "./Pages/Character";
 import "./Portfolio.css";
 
 function Portfolio() {
-  const [activePage, setActivePage] = useState("home");
-
-  const renderPage = () => {
-    switch (activePage) {
-      case "home": return <Home />;
-      case "wish": return <Wish />;
-      case "events": return <Events />;
-      case "handbook": return <Handbook />;
-      case "inventory": return <Inventory />;
-      case "character": return <Character />;
-      default: return <Home />;
-    }
-  };
-
   return (
     <div className="portfolio">
-      <Navbar
-        onNavigate={setActivePage}
-        onPaimonClick={() => setActivePage("home")}
-      />
-
       <main className="portfolio-content">
-        {renderPage()}
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/wish" element={<Wish />} />
+          <Route path="/handbook" element={<Handbook />} />
+          <Route path="/inventory" element={<Inventory />} />
+          <Route path="/character" element={<Character />} />
+        </Routes>
       </main>
     </div>
   );

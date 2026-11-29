@@ -1,4 +1,5 @@
 
+import { useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 const navigationItems = [
@@ -29,14 +30,16 @@ const navigationItems = [
   },
 ];
 
-function Navbar({ onPaimonClick, onNavigate }) {
+function Navbar({ onPaimonClick }) {
+  const navigate = useNavigate();
+
   return (
     <nav className="game-navbar">
 
       {/* Paimon Menu */}
       <button
         className="paimon-menu-button"
-        onClick={onPaimonClick}
+        onClick={onPaimonClick || (() => navigate("/"))}
         aria-label="Open Paimon Menu"
       >
         <img
@@ -51,7 +54,7 @@ function Navbar({ onPaimonClick, onNavigate }) {
           <button
             key={item.id}
             className="quick-access-button"
-            onClick={() => onNavigate?.(item.id)}
+            onClick={() => navigate(`/${item.id}`)}
             aria-label={item.label}
             title={item.label}
           >
