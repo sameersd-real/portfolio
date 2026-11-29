@@ -1,0 +1,138 @@
+
+.home {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  background-image: url("/assets/backgrounds/mondstadt-home.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: #fff;
+}
+
+.home-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(12, 25, 35, 0.58) 0%,
+    rgba(12, 25, 35, 0.25) 45%,
+    transparent 100%
+  );
+}
+
+.home-content {
+  position: relative;
+  z-index: 1;
+
+  max-width: 650px;
+  padding: 0 8%;
+
+  animation: homeFadeIn 1.2s ease forwards;
+}
+
+.home-eyebrow {
+  font-size: 12px;
+  letter-spacing: 5px;
+  font-weight: 500;
+  margin-bottom: 18px;
+  color: #e5dfc9;
+}
+
+.home-title {
+  font-size: clamp(64px, 9vw, 110px);
+  font-weight: 400;
+  letter-spacing: 3px;
+  line-height: 1;
+  margin: 0;
+}
+
+.home-subtitle {
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  margin-top: 22px;
+  color: #eee9dc;
+}
+
+.home-description {
+  max-width: 420px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 20px;
+}
+
+.home-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+
+  margin-top: 35px;
+  padding: 14px 22px;
+
+  color: #fff;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+
+  transition: all 0.3s ease;
+}
+
+.home-explore:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #fff;
+  gap: 32px;
+}
+
+.home-arrow {
+  font-size: 18px;
+}
+
+.home-location {
+  position: absolute;
+  z-index: 1;
+  right: 40px;
+  bottom: 30px;
+
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@keyframes homeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .home {
+    background-position: 58% center;
+  }
+
+  .home-content {
+    padding: 0 7%;
+  }
+
+  .home-location {
+    right: 20px;
+    bottom: 20px;
+    font-size: 8px;
+  }
+}

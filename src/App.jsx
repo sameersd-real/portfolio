@@ -20,19 +20,19 @@ function App() {
     <>
       <Portfolio />
 
-      {!introFinished && (
+      {/* {!introFinished && (
         <>
           <Starfield />
           <LaptopScene onZoomComplete={handleZoomComplete} />
         </>
-      )}
+      )}   */}
 
-      {introFinished && (
+      {/* {introFinished && ( */}
         <Navbar
           onPaimonClick={() => console.log("Open Paimon Menu")}
           onNavigate={(id) => console.log("Navigate to:", id)}
         />
-      )}
+      {/* )} */}
 
       <div
         className={`intro-transition ${
