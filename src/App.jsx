@@ -1,6 +1,6 @@
 
 import { useCallback, useState } from "react";
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter, useLocation } from "react-router-dom";
 
 import Starfield from "./components/Intro/Starfield";
 import LaptopScene from "./components/Intro/LaptopScene";
@@ -9,35 +9,38 @@ import Navbar from "./components/Navigation/Navbar";
 
 import "./components/Intro/IntroTransition.css";
 
-function App() {
+function AppContent() {
   const [introFinished, setIntroFinished] = useState(false);
+  const location = useLocation();
 
   const handleZoomComplete = useCallback(() => {
     setIntroFinished(true);
   }, []);
 
+  const isHome = location.pathname === "/";
+
+  return (
+    <>
+      {introFinished && <Portfolio />}
+
+      {!introFinished && (
+        <>
+          <Starfield />
+          <LaptopScene onZoomComplete={handleZoomComplete} />
+        </>
+      )}
+
+      {introFinished && isHome && <Navbar />}
+
+      <div className={`intro-transition ${introFinished ? "active" : ""}`} />
+    </>
+  );
+}
+
+function App() {
   return (
     <BrowserRouter>
-      <>
-        {introFinished && <Portfolio />}
-
-
-        {!introFinished && (
-          <>
-            <Starfield />
-            <LaptopScene onZoomComplete={handleZoomComplete} />
-          </>
-        )}
-
-        {introFinished && <Navbar />}
-
-        <div
-          className={`intro-transition ${
-            introFinished ? "active" : ""
-          }`}
-        />
-
-      </>
+      <AppContent />
     </BrowserRouter>
   );
 }
