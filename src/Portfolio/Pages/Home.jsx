@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 
 import "./Home.css";
 
@@ -24,10 +25,9 @@ function Home() {
           experiences through technology.
         </p>
 
-        <a href="#featured-work" className="home-explore">
+        <Link to="/character" className="home-explore">
           <span>EXPLORE PORTFOLIO</span>
-          <span className="home-arrow">→</span>
-        </a>
+        </Link>
       </section>
 
       <div className="home-location">

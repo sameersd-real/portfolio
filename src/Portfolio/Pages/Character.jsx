@@ -1,7 +1,7 @@
 function Character() {
   return (
     <div>
-
+chr
     </div>
   );
 }

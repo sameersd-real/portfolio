@@ -16,6 +16,7 @@ function Portfolio() {
       <main className="portfolio-content">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/home" element={<Home />} />
           <Route path="/events" element={<Events />} />
           <Route path="/wish" element={<Wish />} />
           <Route path="/handbook" element={<Handbook />} />
