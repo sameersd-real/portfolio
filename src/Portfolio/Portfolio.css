@@ -1,3 +1,6 @@
+:root {
+  --background-color: linear-gradient(25deg, #143D41, #4DBCB0);
+}
 
 * {
   box-sizing: border-box;
@@ -9,7 +12,8 @@ html {
 
 body {
   margin: 0;
-  background: #101827;
+  /* background: var(--background-color); */
+  background-image: var(--background-color);
   color: #f3f0e8;
   font-family: "Georgia", serif;
   /* font-family: "Inter", sans-serif; */
@@ -20,7 +24,7 @@ body {
   overflow: hidden;
   background:
     radial-gradient(ellipse at 50% 0%, #263b55 0%, transparent 65%),
-    #101827;
+    var(--background-color);
 }
 
 .portfolio-section {
@@ -78,3 +82,4 @@ body {
   font-size: 16px;
   line-height: 1.8;
 }
+

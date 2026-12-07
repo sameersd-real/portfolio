@@ -1,0 +1,163 @@
+
+.character-page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 7.5% 23% 39.5% 30%;
+  color: #f5f0df;
+  font-family: Georgia, serif;
+}
+
+/* Top-left identity */
+
+.character-info {
+  position: absolute;
+  top: 0;
+  left: 2.5%;
+  height: 85px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  z-index: 5;
+}
+
+.character-element {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+}
+
+
+.character-info-title {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.character-info-title span {
+  margin: 0 8px;
+  opacity: 0.7;
+}
+
+/* Left navigation */
+
+.character-attributes {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+  padding-left: 25px;
+  z-index: 2;
+}
+
+.character-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 27px;
+  font-weight: bold;
+  opacity: 0.75;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.character-nav-item:hover {
+  opacity: 1;
+}
+
+.character-nav-item.active {
+  opacity: 1;
+  font-size: 32px;
+}
+
+.character-nav-diamond {
+  font-size: 14px;
+  opacity: 0.65;
+}
+
+/* Center showcase */
+
+.character-showcase {
+  grid-column: 3;
+  position: relative;
+  height: 100%;
+}
+
+/* Right details */
+
+.character-details {
+  grid-column: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: center;
+  padding: 35px 45px 35px 10px;
+  margin-right: 20px;
+  height: fit-content;
+  gap: 18px;
+  border: #f5f0df solid 3px;
+  border-radius: 10px;
+}
+
+.character-details-name {
+  font-size: 36px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.character-details-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(245, 240, 223, 0.25);
+  margin-bottom: 5px;
+}
+
+.character-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.character-biography {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .character-page {
+    grid-template-columns: 8% 25% 37% 30%;
+  }
+
+  .character-nav-item {
+    font-size: 19px;
+  }
+
+  .character-details {
+    padding-right: 15px;
+  }
+
+  .character-detail-row,
+  .character-biography {
+    font-size: 15px;
+  }
+}
+
+.character-page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  background: var(--background-color);
+
+}
+
